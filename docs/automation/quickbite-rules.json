@@ -1,0 +1,68 @@
+{
+  "about": "The three QuickBite Jira automation rules, read from the demo site with the Automation REST API. Site-specific values (project ARI, agent IDs, the web trigger URL and the X-QuickBite-Secret value) are replaced by <placeholders>: take them from your site and from QuickBite HQ > Setup. Recreate each rule in Jira (Project settings > Automation > Create rule); see docs/JUDGES.md step 5.",
+  "rules": [
+    {
+      "name": "QuickBite: Support questions -> QuickBite Support agent -> reply",
+      "trigger": { "type": "Work item created", "project": "<your QuickBite project>" },
+      "condition": { "type": "JQL condition", "jql": "labels = qb-support" },
+      "actions": [
+        {
+          "type": "Use Rovo agent",
+          "agent": "QuickBite Support",
+          "instruction": "Answer this message in two or three sentences, using only your knowledge page. Reply with the answer text only.\n\n{{issue.summary}}\n\n{{issue.description}}",
+          "allowAgentToExecuteActions": false
+        },
+        { "type": "Comment on work item", "comment": "{{agentResponse}}" },
+        {
+          "type": "Send web request",
+          "method": "POST",
+          "url": "<Agent reply URL from QuickBite HQ > Setup>",
+          "headers": { "Content-Type": "application/json", "X-QuickBite-Secret": "<Hook secret from QuickBite HQ > Setup>" },
+          "body": "{\"issue\":\"{{issue.key}}\"}"
+        }
+      ]
+    },
+    {
+      "name": "QuickBite: Partner questions -> QuickBite Kitchen Partners agent -> reply",
+      "trigger": { "type": "Work item created", "project": "<your QuickBite project>" },
+      "condition": { "type": "JQL condition", "jql": "labels = qb-partners" },
+      "actions": [
+        {
+          "type": "Use Rovo agent",
+          "agent": "QuickBite Kitchen Partners",
+          "instruction": "Answer this message in two or three sentences, using only your knowledge page. Reply with the answer text only.\n\n{{issue.summary}}\n\n{{issue.description}}",
+          "allowAgentToExecuteActions": false
+        },
+        { "type": "Comment on work item", "comment": "{{agentResponse}}" },
+        {
+          "type": "Send web request",
+          "method": "POST",
+          "url": "<Agent reply URL from QuickBite HQ > Setup>",
+          "headers": { "Content-Type": "application/json", "X-QuickBite-Secret": "<Hook secret from QuickBite HQ > Setup>" },
+          "body": "{\"issue\":\"{{issue.key}}\"}"
+        }
+      ]
+    },
+    {
+      "name": "QuickBite: Delivery questions -> QuickBite Delivery agent -> reply",
+      "trigger": { "type": "Work item created", "project": "<your QuickBite project>" },
+      "condition": { "type": "JQL condition", "jql": "labels = qb-delivery" },
+      "actions": [
+        {
+          "type": "Use Rovo agent",
+          "agent": "QuickBite Delivery",
+          "instruction": "Answer this message in two or three sentences, using only your knowledge page. Reply with the answer text only.\n\n{{issue.summary}}\n\n{{issue.description}}",
+          "allowAgentToExecuteActions": false
+        },
+        { "type": "Comment on work item", "comment": "{{agentResponse}}" },
+        {
+          "type": "Send web request",
+          "method": "POST",
+          "url": "<Agent reply URL from QuickBite HQ > Setup>",
+          "headers": { "Content-Type": "application/json", "X-QuickBite-Secret": "<Hook secret from QuickBite HQ > Setup>" },
+          "body": "{\"issue\":\"{{issue.key}}\"}"
+        }
+      ]
+    }
+  ]
+}
